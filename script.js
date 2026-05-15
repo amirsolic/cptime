@@ -15,19 +15,267 @@ const cube = {
     B: Array(9).fill('blue') //back
 };
 
-function renderface(facekey, faceElement){
+function renderFace(faceKey, faceElement){
     const cells = faceElement.children;
-    cube[facekey].forEach((color, i) => {
-        cells[i].style.backgroundcolor = color;
+    cube[faceKey].forEach((color, i) => {
+        cells[i].style.backgroundColor = color;
     })
 };
 
-function rendercube(){
-    renderface('U', document.querySelector('.face.top'))
-    renderface('D', document.querySelector('.face.bottom'))
-    renderface('L', document.querySelector('.face.left'))
-    renderface('R', document.querySelector('.face.right'))
-    renderface('F', document.querySelector('.face.front'))
-    renderface('B', document.querySelector('.face.back'))
+function renderCube(){
+    renderFace('U', document.querySelector('.face.top'))
+    renderFace('D', document.querySelector('.face.bottom'))
+    renderFace('L', document.querySelector('.face.left'))
+    renderFace('R', document.querySelector('.face.right'))
+    renderFace('F', document.querySelector('.face.front'))
+    renderFace('B', document.querySelector('.face.back'))
 };
- rendercube()
+
+function rotateFaceCW(faceKey){
+    const oldFace = cube[faceKey].slice();
+
+    cube[faceKey][0] = oldFace[6];
+    cube[faceKey][1] = oldFace[3];
+    cube[faceKey][2] = oldFace[0];
+    cube[faceKey][3] = oldFace[7];
+    cube[faceKey][4] = oldFace[4];
+    cube[faceKey][5] = oldFace[1];
+    cube[faceKey][6] = oldFace[8];
+    cube[faceKey][7] = oldFace[5];
+    cube[faceKey][8] = oldFace[2];
+}
+ renderCube();
+
+ function getColumn(face, indexes){
+    return indexes.map(i => cube[face][i]);
+}
+
+function setColumn(face, indexes, values){
+    indexes.forEach((i, idx) => {
+        cube[face][i] = values[idx];
+    });
+}
+function cycle(arr1, arr2, arr3, arr4){
+    const temp = [...arr1];
+
+    arr1.splice(0, arr1.length, ...arr4);
+    arr4.splice(0, arr4.length, ...arr3);
+    arr3.splice(0, arr3.length, ...arr2);
+    arr2.splice(0, arr2.length, ...temp);
+}
+function moveR() {
+
+    rotateFaceCW('R');
+
+    const u = getColumn('U',[2,5,8]);
+    const f = getColumn('F',[2,5,8]);
+    const d = getColumn('D',[2,5,8]);
+    const b = getColumn('B',[6,3,0]);
+    
+    setColumn('U', [2,5,8], f);
+    setColumn('F', [2,5,8], d);
+    setColumn('D', [2,5,8], b);
+    setColumn('B', [6,3,0], u);
+
+    renderCube();
+}
+
+function moveRpr(){
+    moveR();
+    moveR();
+    moveR();
+}
+function moveR2(){
+    moveR();
+    moveR();
+}
+
+
+
+function moveU() {
+
+    rotateFaceCW('U');
+
+    const f = getColumn('F',[0,1,2]);
+    const r = getColumn('R',[0,1,2]);
+    const l = getColumn('L',[0,1,2]);
+    const b = getColumn('B',[0,1,2]);
+    
+    setColumn('F', [0,1,2], r);
+    setColumn('R', [0,1,2], b);
+    setColumn('L', [0,1,2], f);
+    setColumn('B', [0,1,2], l);
+
+    renderCube();
+}
+function moveUpr(){
+    moveU();
+    moveU();
+    moveU();
+}
+function moveU2(){
+    moveU();
+    moveU();
+}
+function moveD() {
+
+    rotateFaceCW('D');
+
+    const f = getColumn('F',[6,7,8]);
+    const r = getColumn('R',[6,7,8]);
+    const l = getColumn('L',[6,7,8]);
+    const b = getColumn('B',[6,7,8]);
+    
+    setColumn('F', [6,7,8], l);
+    setColumn('R', [6,7,8], f);
+    setColumn('L', [6,7,8], b);
+    setColumn('B', [6,7,8], r);
+
+    renderCube();
+}
+function moveDpr(){
+    moveD();
+    moveD();
+    moveD();
+}
+function moveD2(){
+    moveD();
+    moveD();
+}
+
+
+function moveL() {
+
+    rotateFaceCW('L');
+
+    const f = getColumn('F',[0,3,6]);
+    const u = getColumn('U',[0,3,6]);
+    const d = getColumn('D',[0,3,6]);
+    const b = getColumn('B',[2,5,8]);
+    
+    setColumn('F', [0,3,6], u);
+    setColumn('U', [0,3,6], b);
+    setColumn('D', [0,3,6], f);
+    setColumn('B', [2,5,8], d);
+
+    renderCube();
+}
+function moveLpr(){
+    moveL();
+    moveL();
+    moveL();
+}
+function moveL2(){
+    moveL();
+    moveL();
+}
+
+
+function moveF() {
+
+    rotateFaceCW('F');
+
+    const u = getColumn('U',[6,7,8]);
+    const d = getColumn('D',[0,1,2]);
+    const r = getColumn('R',[0,3,6]);
+    const l = getColumn('L',[2,5,8]);
+    
+    setColumn('U', [6,7,8], l);
+    setColumn('D', [0,1,2], r);
+    setColumn('R', [0,3,6], u);
+    setColumn('L', [2,5,8], d);
+
+    renderCube();
+}
+function moveFpr(){
+   moveF();
+   moveF();
+   moveF();
+}
+function moveF2(){
+    moveF();
+    moveF();
+}
+
+function moveB() {
+
+    rotateFaceCW('B');
+
+    const u = getColumn('U',[0,1,2]);
+    const d = getColumn('D',[6,7,8]);
+    const r = getColumn('R',[2,5,8]);
+    const l = getColumn('L',[0,3,6]);
+    
+    setColumn('U', [0,1,2], r);
+    setColumn('D', [6,7,8], l);
+    setColumn('R', [2,5,8], d);
+    setColumn('L', [0,3,6], u);
+
+    renderCube();
+}
+function moveBpr(){
+   moveB();
+   moveB();
+   moveB();
+}
+function moveB2(){
+    moveB();
+    moveB();
+}
+
+function applyMove(move){
+    if(move === 'R'){
+        moveR();
+    }
+    else if(move === "R'"){
+        moveRpr();
+    }
+    else if(move === 'R2'){
+        moveR2();
+    }
+    else if (move === 'U'){
+        moveU();
+    }
+    else if (move === "U'"){
+       moveUpr();
+    }
+    else if (move === 'U2'){
+        moveU2();
+    }
+    else if (move === 'L'){
+        moveL();
+    }
+    else if (move === "L'"){
+        moveLpr();
+    }
+    else if (move === 'L2'){
+        moveL2();
+    }
+    else if (move === 'D'){
+        moveD();
+    }
+    else if (move === "D'"){
+        moveDpr();
+    }
+    else if (move === 'D2'){
+        moveD2();
+    }
+    else if (move === 'F'){
+        moveF();
+    }
+    else if (move === "F'"){
+        moveFpr();
+    }
+    else if (move === 'F2'){
+        moveF2();
+    }
+    else if (move === 'B'){
+        moveB();
+    }
+    else if (move === "B'"){
+        moveBpr();
+    }
+    else if (move === 'B2'){
+        moveB2();
+    }
+}
