@@ -121,9 +121,9 @@ table th{
     border:1px solid #0003;
 }
 
-.top div {background:yellow;}
-.left div {background:blue;}
-.front div {background:white;}
-.right div {background:green;}
-.back div {background:orange;}
-.bottom div {background:red;}
+.top div {background:white;}
+.left div {background:orange;}
+.front div {background:green;}
+.right div {background:red;}
+.back div {background:blue;}
+.bottom div {background:yellow;}
