@@ -99,12 +99,12 @@ function moveU() {
     const f = getColumn('F',[0,1,2]);
     const r = getColumn('R',[0,1,2]);
     const l = getColumn('L',[0,1,2]);
-    const b = getColumn('B',[2,1,0]);
+    const b = getColumn('B',[0,1,2]);
     
     setColumn('F', [0,1,2], r);
-    setColumn('R', [0,1,2], b.reverse());
+    setColumn('R', [0,1,2], b);
     setColumn('L', [0,1,2], f);
-    setColumn('B', [2,1,0], l.reverse());
+    setColumn('B', [0,1,2], l);
 
     renderCube();
 }
@@ -180,8 +180,8 @@ function moveF() {
     const r = getColumn('R',[0,3,6]);
     const l = getColumn('L',[8,5,2]);
     
-    setColumn('U', [6,7,8], l.reverse());
-    setColumn('D', [2,1,0], r.reverse());
+    setColumn('U', [6,7,8], l);
+    setColumn('D', [2,1,0], r);
     setColumn('R', [0,3,6], u);
     setColumn('L', [8,5,2], d);
 
@@ -201,15 +201,15 @@ function moveB() {
 
     rotateFaceCW('B');
 
-    const u = getColumn('U',[0,1,2]);
-    const d = getColumn('D',[8,7,6]);
-    const r = getColumn('R',[2,5,8]);
-    const l = getColumn('L',[6,3,0]);
+    const u = getColumn('U',[2,1,0]);
+    const d = getColumn('D',[6,7,8]);
+    const r = getColumn('R',[8,5,2]);
+    const l = getColumn('L',[0,3,6]);
     
-    setColumn('U', [0,1,2], [...r].reverse());
-    setColumn('D', [8,7,6], [...l].reverse());
-    setColumn('R', [2,5,8], d);
-    setColumn('L', [6,3,0], u);
+    setColumn('U', [2,1,0], r);
+    setColumn('D', [6,7,8], l);
+    setColumn('R', [8,5,2], d);
+    setColumn('L', [0,3,6], u);
 
     renderCube();
 }
@@ -307,7 +307,7 @@ function scramble_generator(){
             Generated_scramble.push(move);
             i++
         }
-        else if (/*Generated_scramble[Generated_scramble.length-1][0] == move[0] || */
+        else if (
          isSameAxis(Generated_scramble[Generated_scramble.length-1][0],move[0]) ){
             continue;
         }
@@ -321,5 +321,4 @@ Generated_scramble.forEach(mv => {
     applyMove(mv)
 });
 }
-
-scramble_generator();
+scramble_generator(); 
