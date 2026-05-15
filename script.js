@@ -99,12 +99,12 @@ function moveU() {
     const f = getColumn('F',[0,1,2]);
     const r = getColumn('R',[0,1,2]);
     const l = getColumn('L',[0,1,2]);
-    const b = getColumn('B',[0,1,2]);
+    const b = getColumn('B',[2,1,0]);
     
     setColumn('F', [0,1,2], r);
-    setColumn('R', [0,1,2], b);
+    setColumn('R', [0,1,2], b.reverse());
     setColumn('L', [0,1,2], f);
-    setColumn('B', [0,1,2], l);
+    setColumn('B', [2,1,0], l.reverse());
 
     renderCube();
 }
@@ -151,12 +151,12 @@ function moveL() {
     const f = getColumn('F',[0,3,6]);
     const u = getColumn('U',[0,3,6]);
     const d = getColumn('D',[0,3,6]);
-    const b = getColumn('B',[2,5,8]);
+    const b = getColumn('B',[8,5,2]);
     
     setColumn('F', [0,3,6], u);
     setColumn('U', [0,3,6], b);
     setColumn('D', [0,3,6], f);
-    setColumn('B', [2,5,8], d);
+    setColumn('B', [8,5,2], d);
 
     renderCube();
 }
@@ -176,14 +176,14 @@ function moveF() {
     rotateFaceCW('F');
 
     const u = getColumn('U',[6,7,8]);
-    const d = getColumn('D',[0,1,2]);
+    const d = getColumn('D',[2,1,0]);
     const r = getColumn('R',[0,3,6]);
-    const l = getColumn('L',[2,5,8]);
+    const l = getColumn('L',[8,5,2]);
     
-    setColumn('U', [6,7,8], l);
-    setColumn('D', [0,1,2], r);
+    setColumn('U', [6,7,8], l.reverse());
+    setColumn('D', [2,1,0], r.reverse());
     setColumn('R', [0,3,6], u);
-    setColumn('L', [2,5,8], d);
+    setColumn('L', [8,5,2], d);
 
     renderCube();
 }
@@ -202,14 +202,14 @@ function moveB() {
     rotateFaceCW('B');
 
     const u = getColumn('U',[0,1,2]);
-    const d = getColumn('D',[6,7,8]);
+    const d = getColumn('D',[8,7,6]);
     const r = getColumn('R',[2,5,8]);
-    const l = getColumn('L',[0,3,6]);
+    const l = getColumn('L',[6,3,0]);
     
-    setColumn('U', [0,1,2], r);
-    setColumn('D', [6,7,8], l);
+    setColumn('U', [0,1,2], [...r].reverse());
+    setColumn('D', [8,7,6], [...l].reverse());
     setColumn('R', [2,5,8], d);
-    setColumn('L', [0,3,6], u);
+    setColumn('L', [6,3,0], u);
 
     renderCube();
 }
@@ -279,3 +279,47 @@ function applyMove(move){
         moveB2();
     }
 }
+
+function scramble_generator(){
+    const moves =["R", "R'", "R2",
+            "L", "L'", "L2",
+            "U", "U'", "U2",
+            "D", "D'", "D2",
+            "F", "F'", "F2",
+            "B", "B'", "B2"];
+    const axis = {
+        "X":["F","B"],
+        "Y":["R","L"],
+        "Z":["U","D"]
+    };
+    function isSameAxis(a,b){
+        if (axis.X.includes(a) && axis.X.includes(b)){return true}
+        else if (axis.Y.includes(a) && axis.Y.includes(b)){return true} 
+        else if (axis.Z.includes(a) && axis.Z.includes(b)){return true}
+        else {return false}
+    }
+
+    const scrlen = Math.floor(Math.random()*3)+19;
+    let Generated_scramble = [] ;
+    for (let i = 0; i < scrlen;) {
+        const move = moves[Math.floor(Math.random() * moves.length)];
+        if (Generated_scramble.length<=0){
+            Generated_scramble.push(move);
+            i++
+        }
+        else if (/*Generated_scramble[Generated_scramble.length-1][0] == move[0] || */
+         isSameAxis(Generated_scramble[Generated_scramble.length-1][0],move[0]) ){
+            continue;
+        }
+        else{
+            Generated_scramble.push(move);
+            i++
+        }
+    }
+document.getElementById("scramble-string").textContent=Generated_scramble.join(" ");
+Generated_scramble.forEach(mv => {
+    applyMove(mv)
+});
+}
+
+scramble_generator();

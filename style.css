@@ -14,20 +14,20 @@ body{
 #scramble-title{
     color: #8a6cff;
     letter-spacing: 2px;
-    font-size: 14px;
+    font-size: 50px;
     font-weight: bold;
     margin-bottom: 8px;
 }
 
-#cramble-string{
-    font-size: 140px;
+#scramble-string{
+    font-size: 50px;
     margin-bottom: 30px;
 }
 
 #timer{
     font-size: 140px;
     font-weight: bold;
-    background: linear-gradient(90deg, #9b59ff, #4dabff);
+    background: linear-gradient( #6601ff, #0d8eff);
     -webkit-background-clip: text;
     color: transparent;
     margin: 40px 0;
