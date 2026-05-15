@@ -33,7 +33,7 @@ body{
     margin: 40px 0;
 }
 
-#botom-panels{
+#bottom-panels{
     width: 80%;
     margin: 0 auto;
     display: flex;
@@ -69,3 +69,61 @@ table td,table th {
 table th{
     color: #9b7bff;
 }
+
+#cube-net{
+    display: grid;
+    grid-template-columns: repeat(4, 90px);
+    grid-template-rows: repeat(3, 90px);
+    gap: 5px;
+    justify-content: center;
+    margin: 20px auto;
+}
+
+.top{
+    grid-column:2 / span 1;
+    grid-row:1;
+}
+
+.left{
+    grid-column: 1;
+    grid-row: 2;
+}
+
+.front{
+    grid-column: 2;
+    grid-row: 2;
+}
+
+.right{
+    grid-column: 3;
+    grid-row: 2;
+}
+
+.back{
+    grid-column: 4;
+    grid-row: 2;
+}
+
+.bottom{
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.face{
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-rows: repeat(3,1fr);
+    width: 90px;
+    height: 90px;
+}
+
+.face div{
+    border:1px solid #0003;
+}
+
+.top div {background:yellow;}
+.left div {background:blue;}
+.front div {background:white;}
+.right div {background:green;}
+.back div {background:orange;}
+.bottom div {background:red;}

@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>CPtimer</title>
     <link rel="stylesheet" href="style.css">
+    
 </head>
 <body>
     <div id="scramble-section">
@@ -12,9 +13,16 @@
       <div id="scramble-string">R U R' B2 D'.....</div>
     </div>
 
-    <div id="cube-net"></div>
+    <div id="cube-net">
+        <div class="face top"></div>
+        <div class="face left"></div>
+        <div class="face front"></div>
+        <div class="face right"></div>
+        <div class="face back"></div>
+        <div class="face bottom"></div>
+    </div>
     <div id="timer">00:00</div>
-    <div id="botom-panels">
+    <div id="bottom-panels">
         <div class="panel" id="solve-panel">
             <h3>Solves</h3>
             <table>
@@ -43,5 +51,6 @@
             </table>
         </div>
     </div>  
+    <script src="script.js"></script>
 </body>
 </html>
