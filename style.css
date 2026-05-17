@@ -180,3 +180,50 @@ table th{
     transform: translateY(0);
     pointer-events:auto;
 }
+
+@media (max-width:768px){
+    #timer{
+        font-size: 110px;
+        
+    }
+    #scramble-string{
+        font-size: 35px;
+        padding: 0 10px;
+    }
+
+    #scramble-title{
+        font-size: 30px;
+    }
+
+    #cube-net{
+        transform: scale(1)
+
+    }
+
+    table{
+        font-size: 14px;
+    }
+}
+@media (max-width:480px){
+    #timer{
+        font-size: 80px;
+        
+    }
+    #scramble-string{
+        font-size: 25px;
+        
+    }
+
+    #scramble-title{
+        font-size: 25px;
+    }
+
+    #cube-net{
+        transform: scale(0.8)
+       
+    }
+
+    .tabs{
+        font-size: 16px;
+    }
+}
