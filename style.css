@@ -53,7 +53,9 @@ body{
 .panel h3{
     text-align: left;
     margin-bottom: 15px;
-    color:#9b7bff;
+    color:transparent;
+    background: linear-gradient(#4901ff,#ff46f9);
+    -webkit-background-clip: text;
 }
 
 table{
@@ -68,7 +70,9 @@ table td,table th {
 }
 
 table th{
-    color: #9b7bff;
+     color:transparent;
+    background: linear-gradient(#ff4901,#690cff);
+    -webkit-background-clip: text;
 }
 
 #cube-net{

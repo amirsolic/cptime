@@ -349,13 +349,13 @@ function startTimer() {
 
     }, 10);
     timerState = "running";
-    document.getElementById("timer").style.color = "limegreen"; // سبز هنگام اجرا
+    document.getElementById("timer").style.color = "limegreen"; 
 }
 
 function stopTimer() {
     clearInterval(timerInterval);
     timerState = "idle";
-    document.getElementById("timer").style.color = ""; // برگشت به رنگ اصلی (سفید/مشکی)
+    document.getElementById("timer").style.color = ""; 
     
     
     const finalTime = formatTime(elapsedTime);
@@ -370,17 +370,24 @@ function stopTimer() {
 function updateSolveTable() {
     const tableBody = document.getElementById("solve-body");
     tableBody.innerHTML = "";
-    
-  
+
     for (let i = solveList.length - 1; i >= 0; i--) {
         const row = document.createElement("tr");
+
+
+        const currentSolves = solveList.slice(0, i + 1);
+        const ao5 = getAo5(currentSolves);
+
         row.innerHTML = `
             <td>${i + 1}</td>
             <td>${solveList[i]}</td>
+            <td>${ao5}</td>
         `;
+
         tableBody.appendChild(row);
     }
 }
+
 
 
 
@@ -470,4 +477,39 @@ function formatTime(ms) {
 
 }
 
+function getAo5(times) {
+    if (times.length < 5) return "";
+
+
+    const last5 = times.slice(-5).map(t => parseTime(t));
+
+    
+    const sorted = [...last5].sort((a, b) => a - b);
+    const trimmed = sorted.slice(1, 4); // delete best and worst solve
+
+    const avg = trimmed.reduce((sum, t) => sum + t, 0) / 3;
+    return formatTime(avg);
+}
+
+
+function parseTime(timeStr) {
+    
+    let minutes = 0;
+    let seconds = 0;
+    let centiseconds = 0;
+
+    if (timeStr.includes(":")) {
+        const parts = timeStr.split(":");
+        minutes = parseInt(parts[0]);
+        const secParts = parts[1].split(".");
+        seconds = parseInt(secParts[0]);
+        centiseconds = parseInt(secParts[1]);
+    } else {
+        const secParts = timeStr.split(".");
+        seconds = parseInt(secParts[0]);
+        centiseconds = parseInt(secParts[1]);
+    }
+
+    return (minutes * 60000) + (seconds * 1000) + (centiseconds * 10);
+}
 
