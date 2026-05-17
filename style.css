@@ -8,11 +8,11 @@ body{
     color: white;
     font-family: Arial, sans-serif;
     text-align: center;
-    padding-top: 40px;
+    padding-top: 20px;
 }
 
 #scramble-title{
-    color: #8a6cff;
+    color: #ffffff;
     letter-spacing: 2px;
     font-size: 50px;
     font-weight: bold;
@@ -20,7 +20,7 @@ body{
 }
 
 #scramble-string{
-    font-size: 50px;
+    font-size: 40px;
     margin-bottom: 30px;
 }
 
@@ -31,13 +31,14 @@ body{
     -webkit-background-clip: text;
     color: transparent;
     margin: 40px 0;
+    transition: color 0.1s;
 }
 
 #bottom-panels{
-    width: 80%;
+    width: 90%;
     margin: 0 auto;
     display: flex;
-    justify-content: space-between;
+    justify-content: center;
     gap: 20px;
 }
 
@@ -72,11 +73,13 @@ table th{
 
 #cube-net{
     display: grid;
-    grid-template-columns: repeat(4, 90px);
-    grid-template-rows: repeat(3, 90px);
+
+    grid-template-columns: repeat(4, 60px);
+    grid-template-rows: repeat(3, 60px);
     gap: 5px;
     justify-content: center;
     margin: 20px auto;
+    margin-right: 10px;
 }
 
 .top{
@@ -113,8 +116,8 @@ table th{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3,1fr);
-    width: 90px;
-    height: 90px;
+    width: 60px;
+    height: 60px;
 }
 
 .face div{

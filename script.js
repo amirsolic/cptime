@@ -321,4 +321,153 @@ Generated_scramble.forEach(mv => {
     applyMove(mv)
 });
 }
-scramble_generator(); 
+scramble_generator();
+
+let timerState = "idle"; 
+let startTime = 0;
+let timerInterval = null;
+let elapsedTime = 0;
+let solveList = [];
+
+
+function resetCube() {
+    cube.U = Array(9).fill("white");
+    cube.D = Array(9).fill("yellow");
+    cube.L = Array(9).fill("orange");
+    cube.R = Array(9).fill("red");
+    cube.F = Array(9).fill("green");
+    cube.B = Array(9).fill("blue");
+    renderCube();
+}
+
+
+function startTimer() {
+    startTime = performance.now();
+    timerInterval = setInterval(() => {
+        elapsedTime = performance.now() - startTime;
+        document.getElementById("timer").textContent = formatTime(elapsedTime);
+
+    }, 10);
+    timerState = "running";
+    document.getElementById("timer").style.color = "limegreen"; // سبز هنگام اجرا
+}
+
+function stopTimer() {
+    clearInterval(timerInterval);
+    timerState = "idle";
+    document.getElementById("timer").style.color = ""; // برگشت به رنگ اصلی (سفید/مشکی)
+    
+    
+    const finalTime = formatTime(elapsedTime);
+    solveList.push(finalTime);
+    updateSolveTable();
+    
+    
+    resetCube();
+    scramble_generator(); 
+}
+
+function updateSolveTable() {
+    const tableBody = document.getElementById("solve-body");
+    tableBody.innerHTML = "";
+    
+  
+    for (let i = solveList.length - 1; i >= 0; i--) {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+            <td>${i + 1}</td>
+            <td>${solveList[i]}</td>
+        `;
+        tableBody.appendChild(row);
+    }
+}
+
+
+
+window.addEventListener('keydown', function(e) {
+    if(e.code === 'Space' && e.target === document.body) {
+        e.preventDefault();
+    }
+});
+
+const handleInputStart = (e) => {
+    if (timerState === "idle") {
+        timerState = "ready";
+        document.getElementById("timer").style.color = "red"; // قرمز هنگام نگه داشتن
+    } else if (timerState === "running") {
+        stopTimer();
+    }
+};
+
+const handleInputEnd = (e) => {
+    if (timerState === "ready") {
+        startTimer();
+    }
+};
+
+let isTouch = false;
+document.addEventListener("touchstart", () => {
+    isTouch = true;
+});
+
+function handleStart() {
+    if (timerState === "idle") {
+        timerState = "ready";
+        document.getElementById("timer").style.color = "red";
+    } else if (timerState === "running") {
+        stopTimer();
+    }
+}
+
+function handleEnd() {
+    if (timerState === "ready") {
+        startTimer();
+    }
+}
+
+
+document.addEventListener("keydown", (e) => {
+    if (e.code === "Space") handleStart();
+});
+
+document.addEventListener("keyup", (e) => {
+    if (e.code === "Space") handleEnd();
+});
+
+
+document.addEventListener("mousedown", () => {
+    if (!isTouch) handleStart();
+});
+
+document.addEventListener("mouseup", () => {
+    if (!isTouch) handleEnd();
+});
+
+
+document.addEventListener("touchstart", (e) => {
+    e.preventDefault();
+    handleStart();
+}, { passive:false });
+
+document.addEventListener("touchend", (e) => {
+    e.preventDefault();
+    handleEnd();
+}, { passive:false });
+
+
+function formatTime(ms) {
+
+    let totalSeconds = Math.floor(ms / 1000);
+    let minutes = Math.floor(totalSeconds / 60);
+    let seconds = totalSeconds % 60;
+    let centiseconds = Math.floor((ms % 1000) / 10);
+
+    if (minutes === 0) {
+        return `${seconds}.${String(centiseconds).padStart(2,"0")}`;
+    } else {
+        return `${minutes}:${String(seconds).padStart(2,"0")}.${String(centiseconds).padStart(2,"0")}`;
+    }
+
+}
+
+
