@@ -42,16 +42,17 @@ body{
     gap: 20px;
 }
 
-.panel{
+.solvesList{
     background: rgba(255, 255, 255, 0.05);
     padding: 20px;
     border-radius: 12px;
-    width: 45%;
+    width: 100%;
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.panel h3{
-    text-align: left;
+.solvesList h3{
+    font-size: 30px;
+    text-align: center;
     margin-bottom: 15px;
     color:transparent;
     background: linear-gradient(#4901ff,#ff46f9);
@@ -65,11 +66,14 @@ table{
 }
 
 table td,table th {
+    font-weight: bold;
     padding: 6px 0;
     color:#dadada;
 }
 
 table th{
+    font-size: 20px;
+    font-weight: bold;
      color:transparent;
     background: linear-gradient(#ff4901,#690cff);
     -webkit-background-clip: text;
@@ -77,9 +81,8 @@ table th{
 
 #cube-net{
     display: grid;
-
-    grid-template-columns: repeat(4, 60px);
-    grid-template-rows: repeat(3, 60px);
+    grid-template-columns: repeat(4, 80px);
+    grid-template-rows: repeat(3, 80px);
     gap: 5px;
     justify-content: center;
     margin: 20px auto;
@@ -120,12 +123,13 @@ table th{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3,1fr);
-    width: 60px;
-    height: 60px;
+    width: 80px;
+    height: 80px;
 }
 
 .face div{
     border:1px solid #0003;
+    border-radius: 15%;
 }
 
 .top div {background:white;}
@@ -134,3 +138,45 @@ table th{
 .right div {background:red;}
 .back div {background:blue;}
 .bottom div {background:yellow;}
+
+.tabs{
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.tab{
+    cursor: pointer;
+    padding: 8px;
+    margin-bottom: 20px;
+}
+
+.tab.active{
+    font-size: 20px;
+    font-weight: bold;
+    border-bottom: 7px solid rgb(14, 255, 231);
+    border-radius: 25%;
+    color: rgb(14, 255, 231);
+}
+
+#solves-panel{
+    max: height 80vh;
+    overflow-y: auto;
+}
+
+.panel{
+    position: absolute;
+    width:100%;
+    opacity:0;
+    transform: translateY(10px);
+    pointer-events:none;
+    transition:opacity .25s ease,transform .25s ease;
+}
+
+.panel.active{
+    position: relative;
+    opacity:1;
+    transform: translateY(0);
+    pointer-events:auto;
+}

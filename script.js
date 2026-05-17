@@ -328,6 +328,10 @@ let startTime = 0;
 let timerInterval = null;
 let elapsedTime = 0;
 let solveList = [];
+const timerTab = document.getElementById("timer-tab");
+const solvesTab = document.getElementById("solves-tab");
+const timerPanel = document.getElementById("timer-panel");
+const solvesPanel = document.getElementById("solves-panel");
 
 
 function resetCube() {
@@ -432,7 +436,6 @@ function handleEnd() {
     }
 }
 
-
 document.addEventListener("keydown", (e) => {
     if (e.code === "Space") handleStart();
 });
@@ -442,21 +445,21 @@ document.addEventListener("keyup", (e) => {
 });
 
 
-document.addEventListener("mousedown", () => {
+timerPanel.addEventListener("mousedown", () => {
     if (!isTouch) handleStart();
 });
 
-document.addEventListener("mouseup", () => {
+timerPanel.addEventListener("mouseup", () => {
     if (!isTouch) handleEnd();
 });
 
 
-document.addEventListener("touchstart", (e) => {
+timerPanel.addEventListener("touchstart", (e) => {
     e.preventDefault();
     handleStart();
 }, { passive:false });
 
-document.addEventListener("touchend", (e) => {
+timerPanel.addEventListener("touchend", (e) => {
     e.preventDefault();
     handleEnd();
 }, { passive:false });
@@ -513,3 +516,20 @@ function parseTime(timeStr) {
     return (minutes * 60000) + (seconds * 1000) + (centiseconds * 10);
 }
 
+
+
+timerTab.addEventListener("click", (e) => {
+ e.stopPropagation();
+ timerPanel.classList.add("active");
+ solvesPanel.classList.remove("active");
+ timerTab.classList.add("active");
+ solvesTab.classList.remove("active");
+});
+
+solvesTab.addEventListener("click", (e) => {
+ e.stopPropagation();
+ solvesPanel.classList.add("active");
+ timerPanel.classList.remove("active");
+ solvesTab.classList.add("active");
+ timerTab.classList.remove("active");
+}); 
