@@ -30,7 +30,7 @@ body{
     background: linear-gradient( #6601ff, #0d8eff);
     -webkit-background-clip: text;
     color: transparent;
-    margin: 40px 0;
+    margin: 0 ;
     transition: color 0.1s;
 }
 
@@ -85,8 +85,8 @@ table th{
     grid-template-rows: repeat(3, 100px);
     gap: 5px;
     justify-content: center;
-    margin: 20px auto;
-    margin-right: 10px;
+    margin: 0px ;
+    
 }
 
 .top{
@@ -199,6 +199,18 @@ table th{
     color: red;
     font-size: 20px;
 }
+
+#stats{
+    font-size: 25px;
+    font-weight: bold;
+    text-align: center;
+    margin-right: 40%;
+    opacity: 0.70;
+}
+
+#stats div{
+    margin: 2px 0;
+}
 @media (max-width:768px){
     #timer{
         font-size: 110px;
@@ -214,18 +226,24 @@ table th{
     }
 
     #cube-net{
-        transform: scale(1)
+        transform: scale(0.8)
 
     }
 
     table{
         font-size: 14px;
     }
+    #stats{
+    font-size: 15px;
+    font-weight: bold;
+    text-align: left;
+    margin-left: 10px;
+}
 }
 @media (max-width:480px){
     #timer{
         font-size: 80px;
-        
+        margin:40px;
     }
     #scramble-string{
         font-size: 25px;

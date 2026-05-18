@@ -365,7 +365,7 @@ function stopTimer() {
     const finalTime = formatTime(elapsedTime);
     solveList.push(finalTime);
     updateSolveTable();
-    
+    updateStats();
     
     resetCube();
     scramble_generator(); 
@@ -390,6 +390,8 @@ function updateSolveTable() {
 
         tableBody.appendChild(row);
     }
+
+    updateStats();
 }
 
 document.getElementById("solve-body").addEventListener("click",function(e){
@@ -456,11 +458,17 @@ function handleEnd() {
 }
 
 document.addEventListener("keydown", (e) => {
-    if (e.code === "Space") handleStart();
+    if (e.code === "Space" && timerPanel.classList.contains("active")){
+     e.preventDefault();
+     handleStart();
+    } 
 });
 
 document.addEventListener("keyup", (e) => {
-    if (e.code === "Space") handleEnd();
+    if (e.code === "Space" && timerPanel.classList.contains("active")){ 
+        e.preventDefault();
+        handleEnd();
+    }
 });
 
 
@@ -535,8 +543,6 @@ function parseTime(timeStr) {
     return (minutes * 60000) + (seconds * 1000) + (centiseconds * 10);
 }
 
-
-
 timerTab.addEventListener("click", (e) => {
  e.stopPropagation();
  timerPanel.classList.add("active");
@@ -553,4 +559,47 @@ solvesTab.addEventListener("click", (e) => {
  timerTab.classList.remove("active");
 }); 
 
+function getBestTime(){
+    if(solveList.length===0)return "-";
+    const times = solveList.map(t=>parseTime(t));
+    const best = Math.min(...times);
+
+    return formatTime(best);
+}
+
+function getBestAo5(){
+    if(solveList.length<5)return "-";
+    let best = Infinity;
+    for (let i = 0; i <= solveList.length-5; i++) {
+        const slice = solveList.slice(i,i+5).map(t=>parseTime(t));
+        const sorted = [...slice].sort((a,b)=>a-b);
+        const trimmed = sorted.slice(1,4);
+        const avg= trimmed.reduce((s,t)=>s+t,0)/3;
+        
+        if(avg<best)best = avg;
+    }
+
+    return formatTime(best);
+}
+
+function getLastAo5(){
+    if (solveList.length<5)return "-";
+    return getAo5(solveList);
+}
+function getLastAo12(){
+    if(solveList.length<12)return "-";
+    
+    const last12=solveList.slice(-12).map(t=>parseTime(t));
+    const sorted = [...last12].sort((a,b)=>a-b);
+    const trimmed = sorted.slice(1,11);
+    const avg = trimmed.reduce((s,t)=>s+t,0)/10;
+    return formatTime(avg)
+}
+
+function updateStats(){
+    document.getElementById("best-time").textContent=getBestTime();
+    document.getElementById("best-ao5").textContent=getBestAo5();
+    document.getElementById("last-ao5").textContent=getLastAo5();
+    document.getElementById("last-ao12").textContent=getLastAo12();
+}
 
