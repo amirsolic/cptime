@@ -81,8 +81,8 @@ table th{
 
 #cube-net{
     display: grid;
-    grid-template-columns: repeat(4, 80px);
-    grid-template-rows: repeat(3, 80px);
+    grid-template-columns: repeat(4, 100px);
+    grid-template-rows: repeat(3, 100px);
     gap: 5px;
     justify-content: center;
     margin: 20px auto;
@@ -123,8 +123,8 @@ table th{
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     grid-template-rows: repeat(3,1fr);
-    width: 80px;
-    height: 80px;
+    width: 100px;
+    height: 100px;
 }
 
 .face div{
@@ -181,6 +181,24 @@ table th{
     pointer-events:auto;
 }
 
+.solves-header{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#clear-solves{
+    background: none;
+    border: none;
+    font-size: 30px;
+    cursor: pointer;
+    color: red;
+}
+.delete-solve{
+    cursor: pointer;
+    color: red;
+    font-size: 20px;
+}
 @media (max-width:768px){
     #timer{
         font-size: 110px;

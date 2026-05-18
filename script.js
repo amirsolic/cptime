@@ -375,24 +375,43 @@ function updateSolveTable() {
     const tableBody = document.getElementById("solve-body");
     tableBody.innerHTML = "";
 
-    for (let i = solveList.length - 1; i >= 0; i--) {
+    for (let displayIndex = 0; displayIndex < solveList.length; displayIndex++) {
+        const realIndex = solveList.length-1-displayIndex;
         const row = document.createElement("tr");
-
-
-        const currentSolves = solveList.slice(0, i + 1);
+        const currentSolves = solveList.slice(0, realIndex + 1);
         const ao5 = getAo5(currentSolves);
 
         row.innerHTML = `
-            <td>${i + 1}</td>
-            <td>${solveList[i]}</td>
+            <td>${realIndex + 1}</td>
+            <td>${solveList[realIndex]}</td>
             <td>${ao5}</td>
+            <td class="delete-solve" data-index="${realIndex}">✖</td>
         `;
 
         tableBody.appendChild(row);
     }
 }
 
+document.getElementById("solve-body").addEventListener("click",function(e){
+   if(e.target.classList.contains("delete-solve")){
+    const index = parseInt(e.target.dataset.index, 10);
 
+    solveList.splice(index, 1);
+
+
+    updateSolveTable()
+   }
+});
+
+document.getElementById("clear-solves").addEventListener("click",function(e){
+if(!solveList.length) return;
+const sure = confirm("واقعا همه حل هاتو پاک میکنی؟؟؟؟");
+if(!sure) return;
+
+solveList = [];
+
+updateSolveTable();
+});
 
 
 window.addEventListener('keydown', function(e) {
@@ -533,3 +552,5 @@ solvesTab.addEventListener("click", (e) => {
  solvesTab.classList.add("active");
  timerTab.classList.remove("active");
 }); 
+
+
