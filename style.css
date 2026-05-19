@@ -1,9 +1,10 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
-body{
+
+body {
     background: #0f1122;
     color: white;
     font-family: Arial, sans-serif;
@@ -11,7 +12,7 @@ body{
     padding-top: 20px;
 }
 
-#scramble-title{
+#scramble-title {
     color: #ffffff;
     letter-spacing: 2px;
     font-size: 50px;
@@ -19,22 +20,22 @@ body{
     margin-bottom: 8px;
 }
 
-#scramble-string{
+#scramble-string {
     font-size: 40px;
     margin-bottom: 30px;
 }
 
-#timer{
+#timer {
     font-size: 140px;
     font-weight: bold;
-    background: linear-gradient( #6601ff, #0d8eff);
+    background: linear-gradient(#6601ff, #0d8eff);
     -webkit-background-clip: text;
     color: transparent;
-    margin: 0 ;
+    margin: 0;
     transition: color 0.1s;
 }
 
-#bottom-panels{
+#bottom-panels {
     width: 90%;
     margin: 0 auto;
     display: flex;
@@ -42,7 +43,7 @@ body{
     gap: 20px;
 }
 
-.solvesList{
+.solvesList {
     background: rgba(255, 255, 255, 0.05);
     padding: 20px;
     border-radius: 12px;
@@ -50,109 +51,127 @@ body{
     border: 1px solid rgba(255, 255, 255, 0.1);
 }
 
-.solvesList h3{
+.solvesList h3 {
     font-size: 30px;
     text-align: center;
     margin-bottom: 15px;
-    color:transparent;
-    background: linear-gradient(#4901ff,#ff46f9);
+    color: transparent;
+    background: linear-gradient(#4901ff, #ff46f9);
     -webkit-background-clip: text;
 }
 
-table{
+table {
     width: 100%;
     text-align: left;
     border-collapse: collapse;
 }
 
-table td,table th {
+table td,
+table th {
     font-weight: bold;
     padding: 6px 0;
-    color:#dadada;
+    color: #dadada;
 }
 
-table th{
+table th {
     font-size: 20px;
     font-weight: bold;
-     color:transparent;
-    background: linear-gradient(#ff4901,#690cff);
+    color: transparent;
+    background: linear-gradient(#ff4901, #690cff);
     -webkit-background-clip: text;
 }
 
-#cube-net{
+#cube-net {
     display: grid;
     grid-template-columns: repeat(4, 100px);
     grid-template-rows: repeat(3, 100px);
     gap: 5px;
     justify-content: center;
-    margin: 0px ;
-    
+    margin: 0px;
+
 }
 
-.top{
-    grid-column:2 / span 1;
-    grid-row:1;
+.top {
+    grid-column: 2 / span 1;
+    grid-row: 1;
 }
 
-.left{
+.left {
     grid-column: 1;
     grid-row: 2;
 }
 
-.front{
+.front {
     grid-column: 2;
     grid-row: 2;
 }
 
-.right{
+.right {
     grid-column: 3;
     grid-row: 2;
 }
 
-.back{
+.back {
     grid-column: 4;
     grid-row: 2;
 }
 
-.bottom{
+.bottom {
     grid-column: 2;
     grid-row: 3;
 }
 
-.face{
+.face {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-template-rows: repeat(3,1fr);
+    grid-template-rows: repeat(3, 1fr);
     width: 100px;
     height: 100px;
 }
 
-.face div{
-    border:1px solid #0003;
+.face div {
+    border: 1px solid #0003;
     border-radius: 15%;
 }
 
-.top div {background:white;}
-.left div {background:orange;}
-.front div {background:green;}
-.right div {background:red;}
-.back div {background:blue;}
-.bottom div {background:yellow;}
+.top div {
+    background: white;
+}
 
-.tabs{
+.left div {
+    background: orange;
+}
+
+.front div {
+    background: green;
+}
+
+.right div {
+    background: red;
+}
+
+.back div {
+    background: blue;
+}
+
+.bottom div {
+    background: yellow;
+}
+
+.tabs {
     display: flex;
     justify-content: center;
     gap: 30px;
     margin-bottom: 20px;
 }
 
-.tab{
+.tab {
     cursor: pointer;
     padding: 8px;
     margin-bottom: 20px;
 }
 
-.tab.active{
+.tab.active {
     font-size: 20px;
     font-weight: bold;
     border-bottom: 7px solid rgb(14, 255, 231);
@@ -160,106 +179,120 @@ table th{
     color: rgb(14, 255, 231);
 }
 
-#solves-panel{
+#solves-panel {
     max: height 80vh;
     overflow-y: auto;
 }
 
-.panel{
+.panel {
     position: absolute;
-    width:100%;
-    opacity:0;
+    width: 100%;
+    opacity: 0;
     transform: translateY(10px);
-    pointer-events:none;
-    transition:opacity .25s ease,transform .25s ease;
+    pointer-events: none;
+    transition: opacity .25s ease, transform .25s ease;
 }
 
-.panel.active{
+.panel.active {
     position: relative;
-    opacity:1;
+    opacity: 1;
     transform: translateY(0);
-    pointer-events:auto;
+    pointer-events: auto;
 }
 
-.solves-header{
+.solves-header {
     display: flex;
     justify-content: space-between;
     align-items: center;
 }
 
-#clear-solves{
+#clear-solves {
     background: none;
     border: none;
     font-size: 30px;
     cursor: pointer;
     color: red;
 }
-.delete-solve{
+
+.delete-solve {
     cursor: pointer;
     color: red;
     font-size: 20px;
 }
 
-#stats{
+#stats {
     font-size: 25px;
     font-weight: bold;
-    text-align: center;
-    margin-right: 40%;
+    text-align: right;
+    margin-right: 27%;
+    margin-top: -70px;
     opacity: 0.70;
 }
 
-#stats div{
+#stats div {
     margin: 2px 0;
 }
-@media (max-width:768px){
-    #timer{
+
+@media (max-width:768px) {
+    #timer {
         font-size: 110px;
-        
+
     }
-    #scramble-string{
+
+    #scramble-string {
         font-size: 35px;
         padding: 0 10px;
     }
 
-    #scramble-title{
+    #scramble-title {
         font-size: 30px;
     }
 
-    #cube-net{
+    #cube-net {
         transform: scale(0.8)
-
     }
 
-    table{
+    table {
         font-size: 14px;
     }
-    #stats{
-    font-size: 15px;
-    font-weight: bold;
-    text-align: left;
-    margin-left: 10px;
+
+    #stats {
+        font-size: 15px;
+        font-weight: bold;
+        text-align: right;
+        margin-right: 25%;
+        margin-top: -17%;
+    }
 }
-}
-@media (max-width:480px){
-    #timer{
+
+@media (max-width:480px) {
+    #timer {
         font-size: 80px;
-        margin:40px;
-    }
-    #scramble-string{
-        font-size: 25px;
-        
+        margin: 40px;
     }
 
-    #scramble-title{
+    #scramble-string {
+        font-size: 25px;
+
+    }
+
+    #scramble-title {
         font-size: 25px;
     }
 
-    #cube-net{
+    #cube-net {
         transform: scale(0.8)
-       
     }
 
-    .tabs{
+    .tabs {
         font-size: 16px;
+    }
+
+    #stats {
+        font-size: 15px;
+        font-weight: bold;
+        text-align: right;
+        margin-right: 15%;
+        margin-top: -20%;
     }
 }
