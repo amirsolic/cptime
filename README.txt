@@ -118,3 +118,4 @@ Solve Management Functions:
 Project Development
 
 This project was developed with the assistance of artificial intelligence.
+Thank you for your attention.
